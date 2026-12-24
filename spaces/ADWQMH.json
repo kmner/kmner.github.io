@@ -1,0 +1,1391 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-24T11:35:23.608Z",
+  "api": "auto",
+  "active": null,
+  "items": [
+    {
+      "name": "低保真Lo-Fi｜我想回家睡觉做个长梦.",
+      "server": "netease",
+      "type": "playlist",
+      "id": "18352717083",
+      "key": "netease|playlist|18352717083",
+      "addedAt": 1797670923723,
+      "count": 77,
+      "cover": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951171002375646"
+    },
+    {
+      "name": "纯音乐：治愈and“致郁” · 快照 12/19 17:01",
+      "server": "local",
+      "type": "snapshot",
+      "id": "snap-1u9x0u4-mxu6um29",
+      "key": "local|snapshot|snap-1u9x0u4-mxu6um29",
+      "addedAt": 1797670918449,
+      "count": 130,
+      "cover": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173737321052",
+      "songs": [
+        {
+          "key": "netease|3420053323",
+          "name": "焦虑症候群",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3420053323",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173737321052",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3420053323",
+          "source": "netease",
+          "sid": "3420053323"
+        },
+        {
+          "key": "netease|3420301128",
+          "name": "失真人生",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3420301128",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173740353699",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3420301128",
+          "source": "netease",
+          "sid": "3420301128"
+        },
+        {
+          "key": "netease|3441851864",
+          "name": "情绪呕吐物",
+          "artist": "庸医/残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3441851864",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174017366873",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3441851864",
+          "source": "netease",
+          "sid": "3441851864"
+        },
+        {
+          "key": "netease|3442174136",
+          "name": "间歇性解离",
+          "artist": "失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3442174136",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174021615347",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3442174136",
+          "source": "netease",
+          "sid": "3442174136"
+        },
+        {
+          "key": "netease|3427136886",
+          "name": "碎碎心",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3427136886",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173840813652",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3427136886",
+          "source": "netease",
+          "sid": "3427136886"
+        },
+        {
+          "key": "netease|3422997742",
+          "name": "不幸福名单",
+          "artist": "M3mo/残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3422997742",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173775622863",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3422997742",
+          "source": "netease",
+          "sid": "3422997742"
+        },
+        {
+          "key": "netease|3466439424",
+          "name": "伤痛文学",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3466439424",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174357879449",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3466439424",
+          "source": "netease",
+          "sid": "3466439424"
+        },
+        {
+          "key": "netease|3437658364",
+          "name": "断片记忆",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3437658364",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173955694424",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3437658364",
+          "source": "netease",
+          "sid": "3437658364"
+        },
+        {
+          "key": "netease|3355553976",
+          "name": "假心话",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3355553976",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172836323802",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3355553976",
+          "source": "netease",
+          "sid": "3355553976"
+        },
+        {
+          "key": "netease|3404168448",
+          "name": "敏感多疑",
+          "artist": "残像音阶/mayauzz",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3404168448",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173531499928",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3404168448",
+          "source": "netease",
+          "sid": "3404168448"
+        },
+        {
+          "key": "netease|3438047436",
+          "name": "情感淡漠",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3438047436",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173960989622",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3438047436",
+          "source": "netease",
+          "sid": "3438047436"
+        },
+        {
+          "key": "netease|3454494837",
+          "name": "内循环",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3454494837",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174393796119",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3454494837",
+          "source": "netease",
+          "sid": "3454494837"
+        },
+        {
+          "key": "netease|3416246403",
+          "name": "恶性循环",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3416246403",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173692152418",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3416246403",
+          "source": "netease",
+          "sid": "3416246403"
+        },
+        {
+          "key": "netease|3361669898",
+          "name": "坏结局",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3361669898",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172922527128",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3361669898",
+          "source": "netease",
+          "sid": "3361669898"
+        },
+        {
+          "key": "netease|3451018742",
+          "name": "过期爱",
+          "artist": "失落花园_/月小蝶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3451018742",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174135337582",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3451018742",
+          "source": "netease",
+          "sid": "3451018742"
+        },
+        {
+          "key": "netease|3423869551",
+          "name": "无尽内耗",
+          "artist": "失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3423869551",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173790641814",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3423869551",
+          "source": "netease",
+          "sid": "3423869551"
+        },
+        {
+          "key": "netease|3423871800",
+          "name": "心脏共振",
+          "artist": "庸医/残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3423871800",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173790655876",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3423871800",
+          "source": "netease",
+          "sid": "3423871800"
+        },
+        {
+          "key": "netease|3416318860",
+          "name": "东亚小孩",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3416318860",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173693093461",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3416318860",
+          "source": "netease",
+          "sid": "3416318860"
+        },
+        {
+          "key": "netease|3437659561",
+          "name": "伤痛替代品",
+          "artist": "失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3437659561",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173955704338",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3437659561",
+          "source": "netease",
+          "sid": "3437659561"
+        },
+        {
+          "key": "netease|3441846406",
+          "name": "过期药",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3441846406",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174017353503",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3441846406",
+          "source": "netease",
+          "sid": "3441846406"
+        },
+        {
+          "key": "netease|3445489168",
+          "name": "万能止痛药",
+          "artist": "空白云/M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3445489168",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174076136127",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3445489168",
+          "source": "netease",
+          "sid": "3445489168"
+        },
+        {
+          "key": "netease|3416509848",
+          "name": "情绪病",
+          "artist": "ROJO.",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3416509848",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173695886892",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3416509848",
+          "source": "netease",
+          "sid": "3416509848"
+        },
+        {
+          "key": "netease|3398871235",
+          "name": "玻璃心",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3398871235",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173468825055",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3398871235",
+          "source": "netease",
+          "sid": "3398871235"
+        },
+        {
+          "key": "netease|3392212263",
+          "name": "空心病",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3392212263",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173363026364",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3392212263",
+          "source": "netease",
+          "sid": "3392212263"
+        },
+        {
+          "key": "netease|3436709631",
+          "name": "临界痛",
+          "artist": "像素雨",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3436709631",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173945539498",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3436709631",
+          "source": "netease",
+          "sid": "3436709631"
+        },
+        {
+          "key": "netease|3419610527",
+          "name": "情绪幻影",
+          "artist": "UM/只是情绪交织",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3419610527",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173730961715",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3419610527",
+          "source": "netease",
+          "sid": "3419610527"
+        },
+        {
+          "key": "netease|3381504830",
+          "name": "感官过载",
+          "artist": "残像音阶/M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3381504830",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173214324887",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3381504830",
+          "source": "netease",
+          "sid": "3381504830"
+        },
+        {
+          "key": "netease|3416102563",
+          "name": "失焦",
+          "artist": "kilo呀/Maple暖枫/Zy",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3416102563",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173690552884",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3416102563",
+          "source": "netease",
+          "sid": "3416102563"
+        },
+        {
+          "key": "netease|3411965931",
+          "name": "破碎乱码 Garble",
+          "artist": "lunaluna001",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3411965931",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173645691691",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3411965931",
+          "source": "netease",
+          "sid": "3411965931"
+        },
+        {
+          "key": "netease|3399384403",
+          "name": "痛感失焦 (呼吸性碱中毒bgm)",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3399384403",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173478176997",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3399384403",
+          "source": "netease",
+          "sid": "3399384403"
+        },
+        {
+          "key": "netease|3408232300",
+          "name": "恋痛症",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3408232300",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173585621191",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3408232300",
+          "source": "netease",
+          "sid": "3408232300"
+        },
+        {
+          "key": "netease|3423084054",
+          "name": "呼吸暂停键",
+          "artist": "所长sama",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3423084054",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173777097183",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3423084054",
+          "source": "netease",
+          "sid": "3423084054"
+        },
+        {
+          "key": "netease|3442173123",
+          "name": "关系复原胶",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3442173123",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174021605288",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3442173123",
+          "source": "netease",
+          "sid": "3442173123"
+        },
+        {
+          "key": "netease|3385901059",
+          "name": "精神创伤",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3385901059",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173276565105",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3385901059",
+          "source": "netease",
+          "sid": "3385901059"
+        },
+        {
+          "key": "netease|3459357516",
+          "name": "失忆录像带",
+          "artist": "失眠小熊/失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3459357516",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174255249640",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3459357516",
+          "source": "netease",
+          "sid": "3459357516"
+        },
+        {
+          "key": "netease|3434322103",
+          "name": "无力倾诉",
+          "artist": "残像音阶/失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3434322103",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173914549865",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3434322103",
+          "source": "netease",
+          "sid": "3434322103"
+        },
+        {
+          "key": "netease|3458911169",
+          "name": "笼中鸟",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3458911169",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174248313040",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3458911169",
+          "source": "netease",
+          "sid": "3458911169"
+        },
+        {
+          "key": "netease|3459352660",
+          "name": "泣鸟",
+          "artist": "M3mo/猫宁morning",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3459352660",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174255205600",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3459352660",
+          "source": "netease",
+          "sid": "3459352660"
+        },
+        {
+          "key": "netease|3459810303",
+          "name": "自由之塔",
+          "artist": "在虚无中永存",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3459810303",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174209403639",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3459810303",
+          "source": "netease",
+          "sid": "3459810303"
+        },
+        {
+          "key": "netease|3378441268",
+          "name": "留在碎片中的你",
+          "artist": "拓金Takuau",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3378441268",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173175480128",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3378441268",
+          "source": "netease",
+          "sid": "3378441268"
+        },
+        {
+          "key": "netease|3455496219",
+          "name": "故障痛",
+          "artist": "空白云/M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3455496219",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174195111314",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3455496219",
+          "source": "netease",
+          "sid": "3455496219"
+        },
+        {
+          "key": "netease|3325185866",
+          "name": "乱码情绪",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3325185866",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172387591553",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3325185866",
+          "source": "netease",
+          "sid": "3325185866"
+        },
+        {
+          "key": "netease|3339807756",
+          "name": "“一键删除”",
+          "artist": "庸医",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3339807756",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172596835298",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3339807756",
+          "source": "netease",
+          "sid": "3339807756"
+        },
+        {
+          "key": "netease|3460925335",
+          "name": "逃离世界",
+          "artist": "小想/失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3460925335",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174275751261",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3460925335",
+          "source": "netease",
+          "sid": "3460925335"
+        },
+        {
+          "key": "netease|3452414046",
+          "name": "负重重生",
+          "artist": "UM/只是情绪交织",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3452414046",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174149687555",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3452414046",
+          "source": "netease",
+          "sid": "3452414046"
+        },
+        {
+          "key": "netease|3446325913",
+          "name": "谁杀了我",
+          "artist": "白居可能易",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3446325913",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174087136217",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3446325913",
+          "source": "netease",
+          "sid": "3446325913"
+        },
+        {
+          "key": "netease|2661735620",
+          "name": "暂停!时间",
+          "artist": "小鷹",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2661735620",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170334296518",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2661735620",
+          "source": "netease",
+          "sid": "2661735620"
+        },
+        {
+          "key": "netease|3420291720",
+          "name": "重启人生",
+          "artist": "白居可能易/失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3420291720",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173740231001",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3420291720",
+          "source": "netease",
+          "sid": "3420291720"
+        },
+        {
+          "key": "netease|3462494803",
+          "name": "永夜无昼",
+          "artist": "小想/失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3462494803",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174300461877",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3462494803",
+          "source": "netease",
+          "sid": "3462494803"
+        },
+        {
+          "key": "netease|3433888545",
+          "name": "记忆代码",
+          "artist": "失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3433888545",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173909544489",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3433888545",
+          "source": "netease",
+          "sid": "3433888545"
+        },
+        {
+          "key": "netease|3429949928",
+          "name": "无感反应",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3429949928",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173871614339",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3429949928",
+          "source": "netease",
+          "sid": "3429949928"
+        },
+        {
+          "key": "netease|3468034759",
+          "name": "回避型依恋",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3468034759",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174383774286",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3468034759",
+          "source": "netease",
+          "sid": "3468034759"
+        },
+        {
+          "key": "netease|2690599856",
+          "name": "依赖是失去的前兆",
+          "artist": "久违冬",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2690599856",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170680545248",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2690599856",
+          "source": "netease",
+          "sid": "2690599856"
+        },
+        {
+          "key": "netease|3421864860",
+          "name": "你消失的那一天",
+          "artist": "在虚无中永存",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3421864860",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173759671775",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3421864860",
+          "source": "netease",
+          "sid": "3421864860"
+        },
+        {
+          "key": "netease|3434060637",
+          "name": "情绪报错",
+          "artist": "ROJO.",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3434060637",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173911780353",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3434060637",
+          "source": "netease",
+          "sid": "3434060637"
+        },
+        {
+          "key": "netease|3376612815",
+          "name": "NPC",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3376612815",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173146516599",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3376612815",
+          "source": "netease",
+          "sid": "3376612815"
+        },
+        {
+          "key": "netease|3374306574",
+          "name": "坏烦恼",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3374306574",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173114994120",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3374306574",
+          "source": "netease",
+          "sid": "3374306574"
+        },
+        {
+          "key": "netease|3397897356",
+          "name": "坏思绪",
+          "artist": "无尾兔",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3397897356",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173454132256",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3397897356",
+          "source": "netease",
+          "sid": "3397897356"
+        },
+        {
+          "key": "netease|2714704165",
+          "name": "灰色账号",
+          "artist": "所长sama",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2714704165",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172975967982",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2714704165",
+          "source": "netease",
+          "sid": "2714704165"
+        },
+        {
+          "key": "netease|2103032717",
+          "name": "孤零零(｡•́︿•̀｡)",
+          "artist": "伊奥io",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2103032717",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951169093843561",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2103032717",
+          "source": "netease",
+          "sid": "2103032717"
+        },
+        {
+          "key": "netease|3389048369",
+          "name": "孤独梦",
+          "artist": "残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3389048369",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173317856869",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3389048369",
+          "source": "netease",
+          "sid": "3389048369"
+        },
+        {
+          "key": "netease|3334010915",
+          "name": "失语梦",
+          "artist": "M3mo",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3334010915",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172512079279",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3334010915",
+          "source": "netease",
+          "sid": "3334010915"
+        },
+        {
+          "key": "netease|3369810502",
+          "name": "腐烂梦",
+          "artist": "无尾兔",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3369810502",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173044270769",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3369810502",
+          "source": "netease",
+          "sid": "3369810502"
+        },
+        {
+          "key": "netease|3451011418",
+          "name": "黑猫梦",
+          "artist": "无尾兔",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3451011418",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174135258388",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3451011418",
+          "source": "netease",
+          "sid": "3451011418"
+        },
+        {
+          "key": "netease|3361619336",
+          "name": "人生逃逸号",
+          "artist": "在虚无中永存",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3361619336",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172921137395",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3361619336",
+          "source": "netease",
+          "sid": "3361619336"
+        },
+        {
+          "key": "netease|3344786819",
+          "name": "世界终结之夜",
+          "artist": "残像音阶/mayauzz",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3344786819",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172666714009",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3344786819",
+          "source": "netease",
+          "sid": "3344786819"
+        },
+        {
+          "key": "netease|3463619153",
+          "name": "恭喜你又活了一天",
+          "artist": "Soulloom苏洛牧",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3463619153",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174316690726",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3463619153",
+          "source": "netease",
+          "sid": "3463619153"
+        },
+        {
+          "key": "netease|3382740713",
+          "name": "空梦",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3382740713",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173232233060",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3382740713",
+          "source": "netease",
+          "sid": "3382740713"
+        },
+        {
+          "key": "netease|3371759713",
+          "name": "旧梦残响",
+          "artist": "凌晨一点的莱茵猫",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3371759713",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173083847307",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3371759713",
+          "source": "netease",
+          "sid": "3371759713"
+        },
+        {
+          "key": "netease|3384086202",
+          "name": "梦世界",
+          "artist": "失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3384086202",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173249892447",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3384086202",
+          "source": "netease",
+          "sid": "3384086202"
+        },
+        {
+          "key": "netease|3418880644",
+          "name": "今晚像是一场与现实无关的梦",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3418880644",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173721603937",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3418880644",
+          "source": "netease",
+          "sid": "3418880644"
+        },
+        {
+          "key": "netease|3411889215",
+          "name": "你曾梦到过这里吗",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3411889215",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173644680709",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3411889215",
+          "source": "netease",
+          "sid": "3411889215"
+        },
+        {
+          "key": "netease|3449410812",
+          "name": "游乐园没有出口",
+          "artist": "Hea2t",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3449410812",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174119416501",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3449410812",
+          "source": "netease",
+          "sid": "3449410812"
+        },
+        {
+          "key": "netease|3439172118",
+          "name": "渐忘症",
+          "artist": "像素雨/银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3439172118",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173974566762",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3439172118",
+          "source": "netease",
+          "sid": "3439172118"
+        },
+        {
+          "key": "netease|3410807287",
+          "name": "逃避所有人的孤独让你感到安心了吗pt.2",
+          "artist": "雾江月",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3410807287",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173629369666",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3410807287",
+          "source": "netease",
+          "sid": "3410807287"
+        },
+        {
+          "key": "netease|2133652829",
+          "name": "缓释胶囊",
+          "artist": "时空储蓄罐",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2133652829",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951169395701266",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2133652829",
+          "source": "netease",
+          "sid": "2133652829"
+        },
+        {
+          "key": "netease|555680723",
+          "name": "☔",
+          "artist": "Aziry",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=555680723",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951163246923271",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=555680723",
+          "source": "netease",
+          "sid": "555680723"
+        },
+        {
+          "key": "netease|1442818173",
+          "name": "不要为我的死而悲伤",
+          "artist": "惊童（crazy kid）",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1442818173",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951164931556445",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1442818173",
+          "source": "netease",
+          "sid": "1442818173"
+        },
+        {
+          "key": "netease|3444195966",
+          "name": "你死后 世界开始爱你",
+          "artist": "Seto",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3444195966",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174056963594",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3444195966",
+          "source": "netease",
+          "sid": "3444195966"
+        },
+        {
+          "key": "netease|3444451354",
+          "name": "离开，如果这是你想要的话…",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3444451354",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174061111626",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3444451354",
+          "source": "netease",
+          "sid": "3444451354"
+        },
+        {
+          "key": "netease|3453642954",
+          "name": "我讨厌这个世界的规则",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3453642954",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174170086111",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3453642954",
+          "source": "netease",
+          "sid": "3453642954"
+        },
+        {
+          "key": "netease|2729449323",
+          "name": "请带我逃离这个世界",
+          "artist": "Favor",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2729449323",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951171512850452",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2729449323",
+          "source": "netease",
+          "sid": "2729449323"
+        },
+        {
+          "key": "netease|3463750662",
+          "name": "who am i (我心何在）",
+          "artist": "雾江月",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3463750662",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174318185827",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3463750662",
+          "source": "netease",
+          "sid": "3463750662"
+        },
+        {
+          "key": "netease|3441915708",
+          "name": "已被灰色浸染的天空",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3441915708",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174017985344",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3441915708",
+          "source": "netease",
+          "sid": "3441915708"
+        },
+        {
+          "key": "netease|3441916420",
+          "name": "当情绪如雨倾泻",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3441916420",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174017985344",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3441916420",
+          "source": "netease",
+          "sid": "3441916420"
+        },
+        {
+          "key": "netease|3450249815",
+          "name": "沉湎于无雨时节的梦境",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3450249815",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174128407085",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3450249815",
+          "source": "netease",
+          "sid": "3450249815"
+        },
+        {
+          "key": "netease|3450249783",
+          "name": "那些遗憾都有迹可循",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3450249783",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174128407085",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3450249783",
+          "source": "netease",
+          "sid": "3450249783"
+        },
+        {
+          "key": "netease|3390136468",
+          "name": "Barely Breathing",
+          "artist": "yuki_宇恩/灰澈",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3390136468",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173331374571",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3390136468",
+          "source": "netease",
+          "sid": "3390136468"
+        },
+        {
+          "key": "netease|3462645337",
+          "name": "落幕曲",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3462645337",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174303020075",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3462645337",
+          "source": "netease",
+          "sid": "3462645337"
+        },
+        {
+          "key": "netease|3449310922",
+          "name": "收尾",
+          "artist": "mayauzz",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3449310922",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174118228826",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3449310922",
+          "source": "netease",
+          "sid": "3449310922"
+        },
+        {
+          "key": "netease|3369570129",
+          "name": "命运转折点",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3369570129",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173041632588",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3369570129",
+          "source": "netease",
+          "sid": "3369570129"
+        },
+        {
+          "key": "netease|3404176232",
+          "name": "在你坠落之前",
+          "artist": "所长sama",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3404176232",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173531564616",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3404176232",
+          "source": "netease",
+          "sid": "3404176232"
+        },
+        {
+          "key": "netease|3463315498",
+          "name": "落幕前的星火",
+          "artist": "所长sama",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3463315498",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174311556248",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3463315498",
+          "source": "netease",
+          "sid": "3463315498"
+        },
+        {
+          "key": "netease|3468413603",
+          "name": "献予你的安魂曲",
+          "artist": "白居可能易/残像音阶",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3468413603",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174388025201",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3468413603",
+          "source": "netease",
+          "sid": "3468413603"
+        },
+        {
+          "key": "netease|3317626656",
+          "name": "失重拥抱",
+          "artist": "Bbcsr",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3317626656",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172277683155",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3317626656",
+          "source": "netease",
+          "sid": "3317626656"
+        },
+        {
+          "key": "netease|3408667718",
+          "name": "Self Redemption（自我救赎）",
+          "artist": "风雪遂人愿",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3408667718",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173593833174",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3408667718",
+          "source": "netease",
+          "sid": "3408667718"
+        },
+        {
+          "key": "netease|3466101172",
+          "name": "时流 (Tempusflow)",
+          "artist": "凌晨一点的莱茵猫",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3466101172",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174422179415",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3466101172",
+          "source": "netease",
+          "sid": "3466101172"
+        },
+        {
+          "key": "netease|1826254069",
+          "name": "(´-ωก`)",
+          "artist": "UM",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1826254069",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951169638432879",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1826254069",
+          "source": "netease",
+          "sid": "1826254069"
+        },
+        {
+          "key": "netease|3333966929",
+          "name": "雨落心跳",
+          "artist": "松香集",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3333966929",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172511184936",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3333966929",
+          "source": "netease",
+          "sid": "3333966929"
+        },
+        {
+          "key": "netease|1426611455",
+          "name": "尘埃与流萤",
+          "artist": "依旧在雨中等你/鹤见江野",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1426611455",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951164482067864",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1426611455",
+          "source": "netease",
+          "sid": "1426611455"
+        },
+        {
+          "key": "netease|2135624839",
+          "name": "眼泪涌入蓝色的海",
+          "artist": "拿花负荷",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2135624839",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951169411287624",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2135624839",
+          "source": "netease",
+          "sid": "2135624839"
+        },
+        {
+          "key": "netease|3338979149",
+          "name": "好结局",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3338979149",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172584414275",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3338979149",
+          "source": "netease",
+          "sid": "3338979149"
+        },
+        {
+          "key": "netease|1485796242",
+          "name": "清晨，树林，小猫",
+          "artist": "花飞飞",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1485796242",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951165378824306",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1485796242",
+          "source": "netease",
+          "sid": "1485796242"
+        },
+        {
+          "key": "netease|3327264711",
+          "name": "慢慢的安静...",
+          "artist": "拿花负荷",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3327264711",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172411743256",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3327264711",
+          "source": "netease",
+          "sid": "3327264711"
+        },
+        {
+          "key": "netease|2642894438",
+          "name": "晚安,我爱你",
+          "artist": "小鷹",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2642894438",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170114876319",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2642894438",
+          "source": "netease",
+          "sid": "2642894438"
+        },
+        {
+          "key": "netease|1835600320",
+          "name": "r a i n y",
+          "artist": "斑的马",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1835600320",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951165870285156",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1835600320",
+          "source": "netease",
+          "sid": "1835600320"
+        },
+        {
+          "key": "netease|3466980464",
+          "name": "蜂蜜味的咖啡不会苦涩",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3466980464",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174368492032",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3466980464",
+          "source": "netease",
+          "sid": "3466980464"
+        },
+        {
+          "key": "netease|2683012118",
+          "name": "病恋依存",
+          "artist": "雾江月",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2683012118",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170595889177",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2683012118",
+          "source": "netease",
+          "sid": "2683012118"
+        },
+        {
+          "key": "netease|3393711034",
+          "name": "旧日余温",
+          "artist": "RL安染/米虾Xm",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3393711034",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173384400438",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3393711034",
+          "source": "netease",
+          "sid": "3393711034"
+        },
+        {
+          "key": "netease|3436852881",
+          "name": "星星落进梦",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3436852881",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173946662038",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3436852881",
+          "source": "netease",
+          "sid": "3436852881"
+        },
+        {
+          "key": "netease|3336172306",
+          "name": "小羊的梦",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3336172306",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172545870378",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3336172306",
+          "source": "netease",
+          "sid": "3336172306"
+        },
+        {
+          "key": "netease|3434893851",
+          "name": "泡泡的梦",
+          "artist": "CMJ",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3434893851",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173921604821",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3434893851",
+          "source": "netease",
+          "sid": "3434893851"
+        },
+        {
+          "key": "netease|2727359157",
+          "name": "清醒梦境",
+          "artist": "拿花负荷",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2727359157",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951171484341053",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2727359157",
+          "source": "netease",
+          "sid": "2727359157"
+        },
+        {
+          "key": "netease|3432342376",
+          "name": "禁止枯萎",
+          "artist": "Hea2t",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3432342376",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173894329102",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3432342376",
+          "source": "netease",
+          "sid": "3432342376"
+        },
+        {
+          "key": "netease|1833298690",
+          "name": "薄荷与猫",
+          "artist": "CMJ",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1833298690",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951165844356223",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1833298690",
+          "source": "netease",
+          "sid": "1833298690"
+        },
+        {
+          "key": "netease|2689115888",
+          "name": "蝶引",
+          "artist": "M3mo/Zy",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2689115888",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170702154169",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2689115888",
+          "source": "netease",
+          "sid": "2689115888"
+        },
+        {
+          "key": "netease|3402759859",
+          "name": "绿蝴蝶",
+          "artist": "银河小鱼",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3402759859",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173519550732",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3402759859",
+          "source": "netease",
+          "sid": "3402759859"
+        },
+        {
+          "key": "netease|3466007305",
+          "name": "天空之境",
+          "artist": "M3mo/失落花园_",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3466007305",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174351065354",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3466007305",
+          "source": "netease",
+          "sid": "3466007305"
+        },
+        {
+          "key": "netease|3444451332",
+          "name": "那么再一起重新构想这个世界",
+          "artist": "Sansssss",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3444451332",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174061111626",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3444451332",
+          "source": "netease",
+          "sid": "3444451332"
+        },
+        {
+          "key": "netease|2085045497",
+          "name": "活着就是一种伟大",
+          "artist": "Maple暖枫",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2085045497",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951168939820951",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2085045497",
+          "source": "netease",
+          "sid": "2085045497"
+        },
+        {
+          "key": "netease|3426578549",
+          "name": "当我打开门，春天依旧停留在这里",
+          "artist": "CMJ",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3426578549",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173831154982",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3426578549",
+          "source": "netease",
+          "sid": "3426578549"
+        },
+        {
+          "key": "netease|3408897627",
+          "name": "我拥有一个不可战胜的夏天",
+          "artist": "陈若彤",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3408897627",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173597737002",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3408897627",
+          "source": "netease",
+          "sid": "3408897627"
+        },
+        {
+          "key": "netease|2635604793",
+          "name": "所念皆如愿",
+          "artist": "凌晨一点的莱茵猫/情绪EVE",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2635604793",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170035471419",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2635604793",
+          "source": "netease",
+          "sid": "2635604793"
+        },
+        {
+          "key": "netease|1906045793",
+          "name": "漫天星光（纯音乐版）",
+          "artist": "CMJ",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=1906045793",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951166789488656",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=1906045793",
+          "source": "netease",
+          "sid": "1906045793"
+        },
+        {
+          "key": "netease|2014023810",
+          "name": "月光不问追梦人",
+          "artist": "赵大鼾",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2014023810",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951168229756098",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2014023810",
+          "source": "netease",
+          "sid": "2014023810"
+        },
+        {
+          "key": "netease|2750754915",
+          "name": "于是你再一次盛开",
+          "artist": "在虚无中永存",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2750754915",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951172078598353",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2750754915",
+          "source": "netease",
+          "sid": "2750754915"
+        },
+        {
+          "key": "netease|2730648652",
+          "name": "存在证明",
+          "artist": "yuki_宇恩/灰澈",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2730648652",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951171530478194",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2730648652",
+          "source": "netease",
+          "sid": "2730648652"
+        },
+        {
+          "key": "netease|2711102082",
+          "name": "星雨如注",
+          "artist": "Anming_cat",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2711102082",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951171229616653",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2711102082",
+          "source": "netease",
+          "sid": "2711102082"
+        },
+        {
+          "key": "netease|2040046156",
+          "name": "深海流星群",
+          "artist": "灰澈",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=2040046156",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951168551426476",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=2040046156",
+          "source": "netease",
+          "sid": "2040046156"
+        },
+        {
+          "key": "netease|3446824459",
+          "name": "无限可能",
+          "artist": "所长sama",
+          "url": "https://api.injahow.cn/meting/?server=netease&type=url&id=3446824459",
+          "pic": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174094921066",
+          "lrc": "https://api.injahow.cn/meting/?server=netease&type=lrc&id=3446824459",
+          "source": "netease",
+          "sid": "3446824459"
+        }
+      ]
+    },
+    {
+      "name": "纯音乐：治愈and“致郁”",
+      "server": "netease",
+      "type": "playlist",
+      "id": "18310703163",
+      "key": "netease|playlist|18310703163",
+      "addedAt": 1797670916588,
+      "count": 130,
+      "cover": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951173737321052"
+    },
+    {
+      "name": "侠客行│江湖风起云涌，仗剑策马扬鞭",
+      "server": "netease",
+      "type": "playlist",
+      "id": "5117602648",
+      "key": "netease|playlist|5117602648",
+      "addedAt": 1797669790961,
+      "count": 80,
+      "cover": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951165625474238"
+    },
+    {
+      "name": "网易云 · 当前歌单",
+      "server": "netease",
+      "type": "playlist",
+      "id": "2575711792",
+      "key": "netease|playlist|2575711792",
+      "addedAt": 1797248751508,
+      "count": 145,
+      "cover": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951174350864843"
+    },
+    {
+      "name": "示例 · 网易云热歌",
+      "server": "netease",
+      "type": "playlist",
+      "id": "3778678",
+      "key": "netease|playlist|3778678",
+      "addedAt": 1797248751508,
+      "count": 200,
+      "cover": "https://api.injahow.cn/meting/?server=netease&type=pic&id=109951170483263672"
+    },
+    {
+      "name": "示例 · 酷狗精选",
+      "server": "kugou",
+      "type": "playlist",
+      "id": "709458",
+      "key": "kugou|playlist|709458",
+      "addedAt": 1797248751508,
+      "count": 33,
+      "cover": "https://v.iarc.top/?server=kugou&type=pic&id=112F7684F4D115B1472CCD1D82D38E2B"
+    },
+    {
+      "name": "示例 · QQ音乐",
+      "server": "tencent",
+      "type": "playlist",
+      "id": "8127355441",
+      "key": "tencent|playlist|8127355441",
+      "addedAt": 1797248751508,
+      "count": 108,
+      "cover": "https://api.injahow.cn/meting/?server=tencent&type=pic&id=001LIfdo2iNXIW"
+    }
+  ],
+  "favorites": []
+}
