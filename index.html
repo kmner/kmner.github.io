@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="音乐中心">
-    <meta name="app-version" content="1.2.8">
-    <meta name="app-build-time" content="2026-12-25 12:41">
+    <meta name="app-version" content="1.2.9">
+    <meta name="app-build-time" content="2026-12-25 12:58">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon-music.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -319,6 +319,11 @@
         .status.err { background: #fff1f1; color: #c23b3b; }
         .status.loading { background: #f0f6ff; color: #3b6fc2; }
         #now-meta { font-size: 12px; color: #888; }
+        .saver-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 8px 12px; border: 1px dashed #e5c9cf; border-radius: 8px; background: #fff8f9; font-size: 12px; color: #8a4a58; }
+        .saver-bar label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; color: #9f1239; user-select: none; }
+        .saver-bar input[type="checkbox"] { width: 17px; height: 17px; accent-color: #e11d48; cursor: pointer; }
+        .saver-bar .saver-desc { color: #9a6c76; }
+        .saver-bar.on { background: #fff1f2; border-style: solid; border-color: #e11d48; }
         #player-slot { min-height: 100px; }
         #player-slot meting-js { display: block; }
 
@@ -358,7 +363,7 @@
     <div class="App">
         <header class="hd">
             <div>
-                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.2.8 · 构建于 2026-12-25 12:41">v1.2.8</span></h1>
+                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.2.9 · 构建于 2026-12-25 12:58">v1.2.9</span></h1>
                 <details class="tip-fold intro-fold">
                     <summary>📖 站点说明（点此展开 / 收起）</summary>
                     <p>粘贴 <b>网易云 / 酷狗 / QQ 音乐</b> 的歌单链接或 ID，即可收听。歌单存在这台设备的浏览器里；换手机或清缓存前用「导出 JSON」备份，新设备再「导入 JSON」恢复即可。</p>
@@ -436,7 +441,10 @@
                 一首播完自动接下一首，锁屏界面 / 通知栏可直接暂停、切歌、拖动进度（iOS Safari 16+、Android Chrome / Edge 均支持，
                 把音乐站「添加到主屏幕」后更稳定）。<br>
                 <b>车机 / 新设备看不到歌单</b>：各设备浏览器各自保存歌单。点「复制我的链接」或「二维码」把链接发到车机打开，
-                链接里会带上歌单引用，打开即自动同步；空间文件也已随站点附带静态副本，可直接扫码使用。老车机浏览器已做兼容降级。
+                链接里会带上歌单引用，打开即自动同步；空间文件也已随站点附带静态副本，可直接扫码使用。老车机浏览器已做兼容降级。<br>
+                <b>车机省流量</b>：播放器上方勾选「省流量模式」即可——不加载封面小图、不提前下载下一首整首音频、发现歌单每页只显示 8 个；
+                打开页面后静态文件由浏览器缓存复用，重复进入基本不耗页面流量，主要花费只有实际播放的音频（一首约 3–8 MB）。
+                用蜂窝网络时建议开启；连家里 Wi-Fi 或需要更稳的息屏连播时可关掉。
                 </div>
             </details>
             </div>
@@ -523,6 +531,10 @@
                     <button type="button" class="io-btn" id="dl-btn" title="把当前正在播放的歌曲下载到本地" disabled>⬇ 下载</button>
                     <a id="open-origin" href="#" target="_blank" rel="noopener noreferrer">在原平台打开 ↗</a>
                 </div>
+            </div>
+            <div class="saver-bar" id="saver-bar">
+                <label><input type="checkbox" id="data-saver"> 省流量模式（车机流量有限时开启）</label>
+                <span class="saver-desc" id="saver-desc">关闭后：不加载封面、不预下载下一首、每页少显示歌单，音频只读当前正在播的那首。</span>
             </div>
             <div class="track-bar" id="track-bar">
                 <button type="button" class="track-btn" id="prev-btn" title="上一曲（车机上一曲键 / 媒体上一曲键）" disabled><span class="tb-ico">⏮</span> 上一曲</button>
@@ -734,6 +746,40 @@
                 if (discHintSummaryEl) discHintSummaryEl.textContent = brief || "💡 操作提示";
             }
             var discRefreshEl = $("disc-refresh");
+            var saverBarEl = $("saver-bar"), saverChkEl = $("data-saver"), saverDescEl = $("saver-desc");
+            var SAVER_STORE = "kmner-data-saver-v1";
+            var dataSaver = false;
+            try { dataSaver = localStorage.getItem(SAVER_STORE) === "1"; } catch (e) { }
+            // 省流模式下完全不取封面；常规模式统一请求小图（360 -> 128，约省 80% 图片流量）
+            function displayCover(url) {
+                if (!url || dataSaver) return "";
+                var s = String(url);
+                return s.replace(/([?&])param=\d+y\d+/i, "$1param=128y128");
+            }
+            function discPage() { return dataSaver ? 8 : 20; }
+            function applySaverUI() {
+                if (saverChkEl) saverChkEl.checked = dataSaver;
+                if (saverBarEl) saverBarEl.classList.toggle("on", dataSaver);
+                if (saverDescEl) saverDescEl.textContent = dataSaver
+                    ? "已开启：不加载封面、不预下载下一首、每页只显示 8 个歌单；点歌时才下载音频，适合车机蜂窝流量。"
+                    : "关闭后：不加载封面、不预下载下一首、每页少显示歌单，音频只读当前正在播的那首。";
+            }
+            function setDataSaver(on) {
+                dataSaver = !!on;
+                try { localStorage.setItem(SAVER_STORE, dataSaver ? "1" : "0"); } catch (e) { }
+                applySaverUI();
+                if (typeof renderList === "function") renderList();
+                if (typeof renderDisc === "function") renderDisc();
+                if (state && state.active) {
+                    var act = state.items.filter(function (x) { return x.key === state.active; })[0];
+                    if (act) setNowCover(act.cover || "");
+                }
+                discoverStatic = null;
+                discoverStaticTried = false;
+                if (typeof disc !== "undefined" && disc) disc.apiDead = false;
+                if (typeof loadDiscover === "function") loadDiscover("reset");
+                return dataSaver;
+            }
 
             var state = { server: "netease", type: "playlist", api: "auto", items: [], active: null, favorites: [] };
             // 从「发现歌单」点开的临时歌单：只在本页播放，不写入「我的歌单」，刷新后不留下
@@ -742,7 +788,7 @@
                 return (tempPlayItem && state.active === tempPlayItem.key) ? null : state.active;
             }
             // 发现歌单状态：mode=hot 热门 / high 精品；group=大类聚合（语种/风格/场景/情感/主题）；cat=子分类；offset/lasttime 为翻页游标
-            var disc = { mode: "hot", group: "", cat: "全部", offset: 0, lasttime: 0, items: [], more: true, total: 0, loading: false, loaded: false, error: "", reqId: 0, wantPlayKey: "" };
+            var disc = { mode: "hot", group: "", cat: "全部", offset: 0, lasttime: 0, items: [], more: true, total: 0, loading: false, loaded: false, error: "", reqId: 0, wantPlayKey: "", apiDead: false };
 
             /* ---------- 歌曲 / 喜欢 辅助 ---------- */
             function hashStr(s) {
@@ -1080,8 +1126,9 @@
             }
             function coverHtml(x) {
                 var p = PLATFORMS[x.server];
-                var img = x.cover
-                    ? '<img src="' + esc(x.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+                var c = displayCover(x.cover);
+                var img = c
+                    ? '<img src="' + esc(c) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
                     : "";
                 return '<div class="pl-cover" style="background:' + p.grad + '"><span class="pl-note">♪</span>' + img + '</div>';
             }
@@ -1093,8 +1140,9 @@
             }
             function favCoverHtml() {
                 var first = state.favorites[0];
-                var img = first && first.pic
-                    ? '<img src="' + esc(first.pic) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+                var c = displayCover(first && first.pic);
+                var img = c
+                    ? '<img src="' + esc(c) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
                     : "";
                 return '<div class="pl-cover" style="background:linear-gradient(135deg,#fb7185,#be123c)"><span class="pl-note">♥</span>' + img + '</div>';
             }
@@ -1125,8 +1173,9 @@
                 }).join("");
             }
             function setNowCover(url) {
-                if (url) {
-                    nowCoverImg.src = url;
+                var c = displayCover(url);
+                if (c) {
+                    nowCoverImg.src = c;
                     nowCoverEl.classList.add("show");
                 } else {
                     nowCoverImg.removeAttribute("src");
@@ -1375,6 +1424,7 @@
             }
             // 把下一首音频提前下载为 Blob：息屏后切歌不再依赖后台网络请求
             function prefetchAudio(a) {
+                if (dataSaver) return Promise.resolve(null);  // 省流量：不提前下载整首下一首
                 if (!a || !a.url || a.__kmnerBlob || a.__kmnerPrefetchFail) return Promise.resolve(null);
                 if (/^blob:/i.test(a.url)) return Promise.resolve(null);
                 var orig = a.url;
@@ -1567,6 +1617,13 @@
             function initTrackButtons() {
                 if (prevBtnEl) prevBtnEl.addEventListener("click", function () { stepTrack(-1, "button"); });
                 if (nextBtnEl) nextBtnEl.addEventListener("click", function () { stepTrack(1, "button"); });
+                applySaverUI();
+                if (saverChkEl) saverChkEl.addEventListener("change", function () {
+                    setDataSaver(saverChkEl.checked);
+                    setStatus("ok", dataSaver
+                        ? "已开启省流量模式：不加载封面、不预下载下一首，适合车机流量套餐。"
+                        : "已关闭省流量模式：恢复封面与下一首预下载（息屏连播更稳）。");
+                });
             }
             function initCarKeys() {
                 loadCarKeyMode();
@@ -1694,7 +1751,7 @@
                     }
                     var ap = new APlayer({
                         container: c, audio: audios, theme: "#e11d48", lrcType: 3,
-                        mutex: true, preload: "auto", listmaxheight: "300px",
+                        mutex: true, preload: dataSaver ? "metadata" : "auto", listmaxheight: "300px",
                         storageName: "kmner-snap-" + item.id
                     });
                     favPlayer = ap;
@@ -1769,7 +1826,7 @@
                     theme: "#e11d48",
                     lrcType: 3,
                     mutex: true,
-                    preload: "auto",
+                    preload: dataSaver ? "metadata" : "auto",
                     listmaxheight: "300px",
                     storageName: "kmner-fav"
                 });
@@ -1895,6 +1952,7 @@
             }
             // 为缺少封面的歌单逐个补拉：取接口返回的第一首歌封面，结果写入 localStorage
             function ensureCovers() {
+                if (dataSaver) return;  // 省流量：不逐个请求接口补拉封面
                 var pending = state.items.filter(function (x) {
                     return x.key !== state.active && (!x.cover || !x.count);
                 });
@@ -2033,8 +2091,9 @@
                     var key = discoverKey(x.id);
                     var added = !!addedIds[String(x.id)];
                     var playing = state.active === key;
-                    var img = x.cover
-                        ? '<img src="' + esc(x.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+                    var c = displayCover(x.cover);
+                    var img = c
+                        ? '<img src="' + esc(c) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
                         : "";
                     var badge = playing ? '<span class="disc-badge playing">▶ 播放中</span>' : "";
                     var addBtn = '<button type="button" class="disc-add' + (added ? " added" : "") +
@@ -2086,7 +2145,7 @@
                 }
                 var seen = {}, out = [];
                 // 大类汇总：每个子分类各取若干首交错合并，保证每个分类都有歌单且总量可控
-                var perCat = disc.group ? Math.max(1, Math.ceil(60 / Math.max(1, keys.length))) : DISC_PAGE;
+                var perCat = disc.group ? Math.max(1, Math.ceil((dataSaver ? 24 : 60) / Math.max(1, keys.length))) : discPage();
                 var shift = disc.group ? (disc.lasttime || 0) : 0;
                 keys.forEach(function (k) {
                     var arr = groups[k] || [];
@@ -2095,13 +2154,14 @@
                         var rotated = arr.length ? arr.slice(shift).concat(arr.slice(0, shift)) : [];
                         slice = rotated.slice(0, perCat);
                     } else {
-                        slice = arr.slice(disc.offset || 0, (disc.offset || 0) + DISC_PAGE);
+                        slice = arr.slice(disc.offset || 0, (disc.offset || 0) + discPage());
                     }
                     slice.forEach(function (x) {
                         var id = String(x.id);
                         if (!seen[id]) { seen[id] = 1; out.push(x); }
                     });
                 });
+                if (dataSaver && out.length > 24) out = out.slice(0, 24);
                 return { items: out, label: label, keys: keys };
             }
             function applyStaticDiscover(all, reqId, err) {
@@ -2166,7 +2226,20 @@
                         updateDiscUI();
                     });
                 }
-                var qs = "?mode=" + disc.mode + "&cat=" + encodeURIComponent(disc.cat) + "&limit=" + DISC_PAGE;
+                // 省流模式或已知静态版无 /api/discover：直接用页面内嵌快照，零额外请求
+                if (dataSaver || disc.apiDead) {
+                    return loadStaticDiscover().then(function (all) {
+                        applyStaticDiscover(all, reqId);
+                    }).catch(function (e) {
+                        if (reqId !== disc.reqId) return;
+                        disc.loading = false;
+                        disc.error = e.message || "加载失败";
+                        discGridEl.innerHTML = '<div class="empty">没能加载歌单快照：' + esc(disc.error) + '</div>';
+                        setDiscHint("加载失败：" + disc.error, "⚠ 加载失败");
+                        updateDiscUI();
+                    });
+                }
+                var qs = "?mode=" + disc.mode + "&cat=" + encodeURIComponent(disc.cat) + "&limit=" + discPage();
                 if (disc.mode === "high") { if (disc.lasttime) qs += "&lasttime=" + disc.lasttime; }
                 else qs += "&offset=" + disc.offset;
                 safeFetch("./api/discover" + qs, { cache: "no-store" }).then(function (r) {
@@ -2197,7 +2270,8 @@
                         "✓ 已加载 " + disc.items.length + " 个歌单（" + disc.cat + "）");
                     updateDiscUI();
                 }).catch(function (e) {
-                    // 公网静态版没有 /api/discover：改用随站点附带的 discover.json 快照
+                    // 公网静态版没有 /api/discover：记住这一点，后续切换分类不再发无效请求
+                    disc.apiDead = true;
                     return loadStaticDiscover().then(function (all) {
                         applyStaticDiscover(all, reqId, e);
                     });
@@ -2225,15 +2299,21 @@
             function loadStaticDiscover() {
                 if (discoverStaticTried) return Promise.resolve(discoverStatic);
                 discoverStaticTried = true;
-                return safeFetch("./discover.json", { cache: "no-store" }).then(function (r) {
+                // 页面已内嵌完整快照：优先直接用，省掉 discover.json 的额外下载（公网版约 200KB）
+                var em = embeddedDiscover();
+                if (em && em.groups) {
+                    discoverStatic = em;
+                    return Promise.resolve(em);
+                }
+                return safeFetch("./discover.json").then(function (r) {
                     if (!r.ok) throw new Error("HTTP " + r.status);
                     return r.json();
                 }).then(function (d) {
-                    discoverStatic = (d && d.groups) ? d : embeddedDiscover();
+                    discoverStatic = (d && d.groups) ? d : null;
                     return discoverStatic;
                 }).catch(function () {
-                    discoverStatic = embeddedDiscover();
-                    return discoverStatic;
+                    discoverStatic = null;
+                    return null;
                 });
             }
             // 右上角 ＋：把发现的歌单加入/移出「我的歌单」，不播放、不打断当前播放
@@ -2935,11 +3015,13 @@
                 discoverGroupCats: discoverGroupCats, applyStaticDiscover: applyStaticDiscover,
                 getCarKeyMode: function () { return carKeyMode; },
                 setCarKeyMode: function (m) { saveCarKeyMode(m); if (carKeySel) carKeySel.value = carKeyMode; },
+                getDataSaver: function () { return dataSaver; },
+                setDataSaver: setDataSaver, displayCover: displayCover, discPage: discPage,
                 setCurrentAp: function (ap) { currentAp = ap; }
             };
         })();
     </script>
-    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.2.8 · 构建于 2026-12-25 12:41</span></div>
+    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.2.9 · 构建于 2026-12-25 12:58</span></div>
 </body>
 
 </html>
