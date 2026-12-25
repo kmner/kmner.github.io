@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="音乐中心">
-    <meta name="app-version" content="1.3.0">
-    <meta name="app-build-time" content="2026-12-25 16:20">
+    <meta name="app-version" content="1.3.1">
+    <meta name="app-build-time" content="2026-12-25 16:31">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon-music.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -363,7 +363,7 @@
     <div class="App">
         <header class="hd">
             <div>
-                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.3.0 · 构建于 2026-12-25 16:20">v1.3.0</span></h1>
+                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.3.1 · 构建于 2026-12-25 16:31">v1.3.1</span></h1>
                 <details class="tip-fold intro-fold">
                     <summary>📖 站点说明（点此展开 / 收起）</summary>
                     <p>粘贴 <b>网易云 / 酷狗 / QQ 音乐</b> 的歌单链接或 ID，即可收听。歌单存在这台设备的浏览器里；换手机或清缓存前用「导出 JSON」备份，新设备再「导入 JSON」恢复即可。</p>
@@ -444,7 +444,10 @@
                 链接里会带上歌单引用，打开即自动同步；空间文件也已随站点附带静态副本，可直接扫码使用。老车机浏览器已做兼容降级。<br>
                 <b>车机省流量</b>：播放器上方勾选「省流量模式」即可——不加载封面小图、不提前下载下一首整首音频、发现歌单每页只显示 8 个；
                 打开页面后静态文件由浏览器缓存复用，重复进入基本不耗页面流量，主要花费只有实际播放的音频（一首约 3–8 MB）。
-                用蜂窝网络时建议开启；连家里 Wi-Fi 或需要更稳的息屏连播时可关掉。
+                用蜂窝网络时建议开启；连家里 Wi-Fi 或需要更稳的息屏连播时可关掉。<br>
+                <b>手机 + 车机配成一套</b>：在一台设备上选好「省流量模式」，点「复制我的链接」或「二维码」把链接发到另一台设备打开，
+                省流设置会随链接一起同步并记住（歌单空间与歌单引用也一起带过去）。以后改了设置，重新发一次链接即可；
+                车机按键映射仍按车机本机选择一次。
                 </div>
             </details>
             </div>
@@ -761,8 +764,8 @@
                 if (saverChkEl) saverChkEl.checked = dataSaver;
                 if (saverBarEl) saverBarEl.classList.toggle("on", dataSaver);
                 if (saverDescEl) saverDescEl.textContent = dataSaver
-                    ? "已开启：不加载封面、不预下载下一首、每页只显示 8 个歌单；点歌时才下载音频，适合车机蜂窝流量。"
-                    : "关闭后：不加载封面、不预下载下一首、每页少显示歌单，音频只读当前正在播的那首。";
+                    ? "已开启：不加载封面（含锁屏）、不预下载下一首、每页 8 个歌单；点「复制我的链接」或「二维码」发到车机，即自动同步这套设置。"
+                    : "未开启：显示小封面并预下载下一首；点「复制我的链接」或「二维码」可把当前设置同步到另一台设备。";
             }
             function setDataSaver(on) {
                 dataSaver = !!on;
@@ -968,6 +971,15 @@
             function spaceApi(code) { return "./api/spaces/" + encodeURIComponent(code || currentSpace); }
 
             function initSpace() {
+                // 链接里带 saver=1/0 时，把发送方的省流设置同步到本设备并记住
+                try {
+                    var q0 = (window.kmQuery ? kmQuery(location.search) : {});
+                    var sv = q0.saver;
+                    if (sv === "1" || sv === "true" || sv === "on") dataSaver = true;
+                    else if (sv === "0" || sv === "false" || sv === "off") dataSaver = false;
+                    else sv = "";
+                    if (sv) localStorage.setItem(SAVER_STORE, dataSaver ? "1" : "0");
+                } catch (e) { }
                 var fromUrl = "";
                 try { fromUrl = normalizeSpaceCode((window.kmQuery ? kmQuery(location.search) : {}).space); } catch (e) { }
                 var saved = "";
@@ -2798,6 +2810,7 @@
                     if (sc) base = kmSetQuery(base, "sharecode", sc);
                 }
                 base = kmSetQuery(base, "space", code || currentSpace);
+                base = kmSetQuery(base, "saver", dataSaver ? "1" : "0");
                 var pl = withPlaylists === false ? "" : encodePlPayload(state.items);
                 return pl ? base + "#pl=" + pl : base;
             }
@@ -3025,7 +3038,7 @@
             };
         })();
     </script>
-    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.3.0 · 构建于 2026-12-25 16:20</span></div>
+    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.3.1 · 构建于 2026-12-25 16:31</span></div>
 </body>
 
 </html>
