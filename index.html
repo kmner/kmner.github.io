@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="音乐中心">
-    <meta name="app-version" content="1.2.9">
-    <meta name="app-build-time" content="2026-12-25 12:58">
+    <meta name="app-version" content="1.3.0">
+    <meta name="app-build-time" content="2026-12-25 16:20">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon-music.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -363,7 +363,7 @@
     <div class="App">
         <header class="hd">
             <div>
-                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.2.9 · 构建于 2026-12-25 12:58">v1.2.9</span></h1>
+                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.3.0 · 构建于 2026-12-25 16:20">v1.3.0</span></h1>
                 <details class="tip-fold intro-fold">
                     <summary>📖 站点说明（点此展开 / 收起）</summary>
                     <p>粘贴 <b>网易云 / 酷狗 / QQ 音乐</b> 的歌单链接或 ID，即可收听。歌单存在这台设备的浏览器里；换手机或清缓存前用「导出 JSON」备份，新设备再「导入 JSON」恢复即可。</p>
@@ -777,6 +777,8 @@
                 discoverStatic = null;
                 discoverStaticTried = false;
                 if (typeof disc !== "undefined" && disc) disc.apiDead = false;
+                lastMetaKey = "";
+                if (typeof syncNowPlaying === "function") syncNowPlaying();
                 if (typeof loadDiscover === "function") loadDiscover("reset");
                 return dataSaver;
             }
@@ -1246,7 +1248,8 @@
                     typeof window.MediaMetadata === "function";
             }
             function coverArtwork(a) {
-                var pic = (a && a.pic) || "";
+                if (dataSaver) return [];   // 省流量：锁屏 / 通知栏不再下载封面图
+                var pic = displayCover((a && a.pic) || "");
                 if (!pic) return [];
                 if (/^http:\/\//i.test(pic)) pic = pic.replace(/^http:\/\//i, "https://");
                 return [{ src: pic, sizes: "96x96", type: "image/jpeg" }];
@@ -3017,11 +3020,12 @@
                 setCarKeyMode: function (m) { saveCarKeyMode(m); if (carKeySel) carKeySel.value = carKeyMode; },
                 getDataSaver: function () { return dataSaver; },
                 setDataSaver: setDataSaver, displayCover: displayCover, discPage: discPage,
+                coverArtwork: coverArtwork,
                 setCurrentAp: function (ap) { currentAp = ap; }
             };
         })();
     </script>
-    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.2.9 · 构建于 2026-12-25 12:58</span></div>
+    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.3.0 · 构建于 2026-12-25 16:20</span></div>
 </body>
 
 </html>
