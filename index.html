@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="音乐中心">
-    <meta name="app-version" content="1.2.6">
-    <meta name="app-build-time" content="2026-12-24 19:38">
+    <meta name="app-version" content="1.2.7">
+    <meta name="app-build-time" content="2026-12-25 12:32">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon-music.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -130,6 +130,26 @@
         .io-btn[disabled] { opacity: .45; cursor: not-allowed; background: #fafafa; border-color: #e2e2e2; color: #999; }
         .io-btn.on { background: #fff1f2; border-color: #e11d48; color: #be123c; font-weight: 600; }
         .io-btn.on:hover { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+        /* 上一曲 / 下一曲：车机大按钮，触控与物理按键共用同一套切歌逻辑 */
+        .track-bar {
+            display: flex; align-items: center; justify-content: center; gap: 14px;
+            flex-wrap: wrap; padding: 12px 10px; margin-bottom: 12px;
+            background: #f6f9fc; border: 1px solid #e6eef7; border-radius: 10px;
+        }
+        .track-btn {
+            flex: 1 1 150px; max-width: 260px; min-height: 48px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px 18px; border: 1px solid #d4e4d9; border-radius: 10px;
+            background: #fff; color: #15803d; font-size: 16px; font-weight: 600;
+            font-family: inherit; cursor: pointer; user-select: none;
+            -webkit-tap-highlight-color: transparent; transition: all .12s ease;
+        }
+        .track-btn:hover:not([disabled]) { background: #ecfdf5; border-color: #16a34a; }
+        .track-btn:active:not([disabled]) { transform: scale(.97); background: #dcfce7; }
+        .track-btn[disabled] { opacity: .45; cursor: not-allowed; color: #999; border-color: #e2e2e2; }
+        .track-btn .tb-ico { font-size: 20px; line-height: 1; }
+        .track-key-tip { flex: 1 1 100%; text-align: center; font-size: 11px; color: #8a94a3; line-height: 1.6; }
+        .track-key-tip select { padding: 4px 8px; font-size: 11px; margin-left: 4px; }
         .aplayer-list ol li .kmner-like {
             position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
             width: 24px; height: 24px; line-height: 24px; text-align: center;
@@ -318,6 +338,8 @@
             .disc-group-lbl { width: auto; font-size: 12px; line-height: 1.4; color: #c20c0c; font-weight: 600; }
             .disc-chips { flex-wrap: wrap; overflow: visible; padding: 0; }
             .disc-chip { flex: 0 0 auto; white-space: nowrap; padding: 4px 10px; font-size: 12px; }
+            .track-bar { gap: 10px; padding: 10px 8px; }
+            .track-btn { flex: 1 1 120px; max-width: none; min-height: 46px; font-size: 15px; padding: 8px 12px; }
             .clock { display: none; }
         }
     </style>
@@ -328,7 +350,7 @@
     <div class="App">
         <header class="hd">
             <div>
-                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.2.6 · 构建于 2026-12-24 19:38">v1.2.6</span></h1>
+                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.2.7 · 构建于 2026-12-25 12:32">v1.2.7</span></h1>
                 <details class="tip-fold intro-fold">
                     <summary>📖 站点说明（点此展开 / 收起）</summary>
                     <p>粘贴 <b>网易云 / 酷狗 / QQ 音乐</b> 的歌单链接或 ID，即可收听。歌单存在这台设备的浏览器里；换手机或清缓存前用「导出 JSON」备份，新设备再「导入 JSON」恢复即可。</p>
@@ -496,6 +518,20 @@
                     <a id="open-origin" href="#" target="_blank" rel="noopener noreferrer">在原平台打开 ↗</a>
                 </div>
             </div>
+            <div class="track-bar" id="track-bar">
+                <button type="button" class="track-btn" id="prev-btn" title="上一曲（车机上一曲键 / 媒体上一曲键）" disabled><span class="tb-ico">⏮</span> 上一曲</button>
+                <button type="button" class="track-btn" id="next-btn" title="下一曲（车机下一曲键 / 媒体下一曲键）" disabled><span class="tb-ico">⏭</span> 下一曲</button>
+                <div class="track-key-tip">
+                    车机方向盘「上一曲 / 下一曲」可直接切歌；若按键无反应，可切换按键映射：
+                    <select id="car-key-mode" title="车机按键映射">
+                        <option value="media">标准媒体键（默认）</option>
+                        <option value="media-volume">媒体键 + 音量 ±</option>
+                        <option value="volume">音量 + / − 键</option>
+                        <option value="leftright">← / → 方向键</option>
+                        <option value="page">PageUp / PageDown</option>
+                    </select>
+                </div>
+            </div>
             <div class="status" id="status">尚未选择歌单。</div>
             <div id="player-slot"></div>
         </section>
@@ -647,6 +683,7 @@
             // 实测音频可播率：injahow 网易云/QQ 5/5；iarc 酷狗 5/5
             var DEFAULT_API_FOR = { netease: "injahow", tencent: "injahow", kugou: "iarc" };
             var STORE_KEY = "kmner-music-playlists-v1";
+            var CAR_KEY_STORE = "kmner-music-car-key-mode-v1";
             // 空间码：多人各自一份歌单；本地服务器存 spaces/<CODE>.json，纯静态版按空间码存在浏览器里
             var SPACE_KEY = "kmner-music-space-v1";
             var SPACE_CODE_RE = /^[A-Z0-9]{4,12}$/;
@@ -682,6 +719,7 @@
             var nowEl = $("now-meta"), originEl = $("open-origin"), platTabs = $("plat-tabs");
             var nowCoverEl = $("now-cover"), nowCoverImg = $("now-cover-img");
             var favBtnEl = $("fav-btn"), dlBtnEl = $("dl-btn"), saveListBtnEl = $("save-list-btn");
+            var prevBtnEl = $("prev-btn"), nextBtnEl = $("next-btn"), carKeySel = $("car-key-mode");
             var discCatsEl = $("disc-cats"), discGridEl = $("disc-grid"), discMoreEl = $("disc-more");
             var discHintEl = $("disc-hint"), discHintSummaryEl = $("disc-hint-summary"), discStateEl = $("discover-state"), discModesEl = $("disc-modes");
             // 折叠状态下让 summary 显示实时摘要，点开才看完整说明
@@ -1117,6 +1155,8 @@
                 if (favBtnEl) { favBtnEl.disabled = true; favBtnEl.textContent = "♡ 喜欢"; favBtnEl.classList.remove("on"); }
                 if (dlBtnEl) { dlBtnEl.disabled = true; dlBtnEl.textContent = "⬇ 下载"; }
                 if (saveListBtnEl) { saveListBtnEl.disabled = true; saveListBtnEl.textContent = "💾 存入歌单"; }
+                if (prevBtnEl) prevBtnEl.disabled = true;
+                if (nextBtnEl) nextBtnEl.disabled = true;
             }
             function unmount() {
                 restoreAudioUrls(currentAp);
@@ -1204,14 +1244,8 @@
                 on("play", function (ap) { setMediaState("playing"); startBgKeep(); ap.play(); });
                 on("pause", function (ap) { ap.pause(); stopBgKeep(); });
                 on("stop", function (ap) { ap.pause(); stopBgKeep(); });
-                on("previoustrack", function (ap) {
-                    ap.skipBack();
-                    setTimeout(function () { if (!ap.audio.paused) prefetchNext(ap); }, 400);
-                });
-                on("nexttrack", function (ap) {
-                    ap.skipForward();
-                    setTimeout(function () { if (!ap.audio.paused) prefetchNext(ap); else ensureAutoAdvance(ap); }, 500);
-                });
+                on("previoustrack", function () { stepTrack(-1, "media-session"); });
+                on("nexttrack", function () { stepTrack(1, "media-session"); });
                 on("seekbackward", function (ap, d) {
                     ap.seek(Math.max(0, (ap.audio.currentTime || 0) - (d.seekOffset || 10)));
                     pushPositionState(true);
@@ -1274,6 +1308,11 @@
                     saveListBtnEl.disabled = total < 1;
                     saveListBtnEl.textContent = "💾 存入歌单" + (total ? " (" + total + ")" : "");
                     saveListBtnEl.title = "把当前整张歌单（" + total + " 首）保存到「我的歌单」";
+                    var multi = total > 1;
+                    if (prevBtnEl) prevBtnEl.disabled = total < 1;
+                    if (nextBtnEl) nextBtnEl.disabled = total < 1;
+                    if (prevBtnEl) prevBtnEl.title = multi ? "上一曲（车机上一曲键 / 媒体上一曲键）" : "仅一首，点击从头播放";
+                    if (nextBtnEl) nextBtnEl.title = multi ? "下一曲（车机下一曲键 / 媒体下一曲键）" : "仅一首，点击从头播放";
                 }
                 decorateList();
             }
@@ -1403,6 +1442,140 @@
                     setMediaState("playing");
                     setTimeout(function () { prefetchNext(ap); }, 400);
                 }, 350);
+            }
+
+            /* ---------- 上一曲 / 下一曲：页面大按钮 + 车机物理按键 ---------- */
+            var carKeyMode = "media", lastCarKeyAt = 0, lastStepAt = 0;
+            function forcePlay(ap) {
+                if (!ap || !ap.audio) return;
+                var tryRaw = function () {
+                    try {
+                        var p = ap.audio.play();
+                        if (p && typeof p.catch === "function") p.catch(function () { });
+                    } catch (e) { }
+                };
+                try {
+                    var pr = ap.play();
+                    if (pr && typeof pr.catch === "function") pr.catch(function () { setTimeout(tryRaw, 180); });
+                } catch (e) { tryRaw(); }
+                startBgKeep();
+                setMediaState("playing");
+            }
+            // dir: -1 上一曲 / +1 下一曲；首尾循环，保证车机按键每次都有响应
+            function stepTrack(dir, source) {
+                var now = Date.now();
+                if (now - lastStepAt < 220) return false;   // 防止系统媒体键与 keydown 同发导致连跳两首
+                var ap = currentAp;
+                if (!ap || !ap.list) return false;
+                var list = ap.list.audios || [];
+                if (!list.length) return false;
+                lastStepAt = now;
+                var idx = ap.list.index || 0;
+                if (list.length === 1) {
+                    try { ap.seek(0); } catch (e) { }
+                    forcePlay(ap);
+                    return true;
+                }
+                var target = (idx + dir + list.length) % list.length;
+                try {
+                    ap.list.switch(target);
+                } catch (e) {
+                    try { ap.list.index = target; ap.setAudio(list[target]); } catch (e2) { return false; }
+                }
+                var a = list[target];
+                if (a) {
+                    prefetchAudio(a);
+                    setStatus("ok", (dir < 0 ? "⏮ 上一曲：" : "⏭ 下一曲：") +
+                        (a.artist ? a.artist + " - " : "") + (a.name || "") +
+                        "（" + (target + 1) + "/" + list.length + "）" +
+                        (source === "key" ? " · 车机按键" : ""));
+                }
+                forcePlay(ap);
+                syncNowPlaying();
+                setTimeout(function () { prefetchNext(ap); }, 400);
+                return true;
+            }
+            function loadCarKeyMode() {
+                try {
+                    var v = localStorage.getItem(CAR_KEY_STORE);
+                    if (v && /^(media|media-volume|volume|leftright|page)$/.test(v)) carKeyMode = v;
+                } catch (e) { }
+            }
+            function saveCarKeyMode(m) {
+                if (!/^(media|media-volume|volume|leftright|page)$/.test(m)) return;
+                carKeyMode = m;
+                try { localStorage.setItem(CAR_KEY_STORE, m); } catch (e) { }
+            }
+            function isTypingTarget(el) {
+                if (!el) return false;
+                var tag = (el.tagName || el.tag || "").toUpperCase();
+                return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
+                    el.isContentEditable === true || el.contentEditable === "true";
+            }
+            function isMediaKeyEvent(e) {
+                var kc = e.keyCode || e.which || 0, k = e.key || "";
+                return kc === 176 || kc === 177 || kc === 166 || kc === 167 || kc === 87 || kc === 88 ||
+                    /media(track|player)?(previous|next)|(previous|next)track/i.test(k);
+            }
+            function carKeyDir(e, mode) {
+                var k = e.key || "", lk = k.toLowerCase();
+                var kc = e.keyCode || e.which || 0;
+                var unknownKey = !k || lk === "unidentified";
+                // 标准媒体键：176/177（Chrome/Windows），166/167（Firefox），或 key 名变体
+                var mediaPrev = kc === 176 || kc === 166 || /media(track|player)?previous|previoustrack/i.test(k);
+                var mediaNext = kc === 177 || kc === 167 || /media(track|player)?next|nexttrack/i.test(k);
+                // 部分安卓车机透传底层 KeyEvent：KEYCODE_MEDIA_PREVIOUS=88 / NEXT=87
+                if (unknownKey && kc === 88) mediaPrev = true;
+                if (unknownKey && kc === 87) mediaNext = true;
+                if (mode === "media" || mode === "media-volume") {
+                    if (mediaPrev) return -1;
+                    if (mediaNext) return 1;
+                }
+                if (mode === "media-volume" || mode === "volume") {
+                    if (kc === 174 || kc === 24 || /volume.*(down|-)/i.test(k)) return -1;
+                    if (kc === 175 || kc === 25 || /volume.*(up|\+)/i.test(k)) return 1;
+                }
+                if (mode === "leftright") {
+                    if (kc === 37 || k === "ArrowLeft") return -1;
+                    if (kc === 39 || k === "ArrowRight") return 1;
+                }
+                if (mode === "page") {
+                    if (kc === 33 || k === "PageUp") return -1;
+                    if (kc === 34 || k === "PageDown") return 1;
+                }
+                return 0;
+            }
+            function onCarKeyDown(e) {
+                if (!e || e.__kmnerKeyDone) return;
+                var dir = carKeyDir(e, carKeyMode);
+                if (!dir) return;
+                if (!isMediaKeyEvent(e) && isTypingTarget(e.target)) return;  // 输入框内不劫持方向键/音量键
+                if (!currentAp || !currentAp.list || !(currentAp.list.audios || []).length) return;
+                e.__kmnerKeyDone = true;
+                if (typeof e.preventDefault === "function") e.preventDefault();
+                var now = Date.now();
+                if (e.repeat || now - lastCarKeyAt < 260) return;   // 长按只切一首
+                lastCarKeyAt = now;
+                stepTrack(dir, "key");
+            }
+            function initTrackButtons() {
+                if (prevBtnEl) prevBtnEl.addEventListener("click", function () { stepTrack(-1, "button"); });
+                if (nextBtnEl) nextBtnEl.addEventListener("click", function () { stepTrack(1, "button"); });
+            }
+            function initCarKeys() {
+                loadCarKeyMode();
+                if (carKeySel) {
+                    carKeySel.value = carKeyMode;
+                    carKeySel.addEventListener("change", function () {
+                        saveCarKeyMode(carKeySel.value);
+                        var opt = carKeySel.options[carKeySel.selectedIndex];
+                        setStatus("ok", "车机按键映射已切换为：" + (opt ? opt.text : carKeySel.value) +
+                            "，现在按一下车机上的上一曲 / 下一曲键试试。");
+                    });
+                }
+                // 捕获阶段监听：兼容只在 document 或老车机 WebView 派发按键的环境
+                if (window.addEventListener) window.addEventListener("keydown", onCarKeyDown, true);
+                if (document.addEventListener) document.addEventListener("keydown", onCarKeyDown, true);
             }
             // 音频接口探测：歌单能列出但音频全失效时自动换接口重试
             function probeAudioOk(url) {
@@ -2630,6 +2803,8 @@
             initSpaceBar();
             initPhoneCard();
             initDiscover();
+            initTrackButtons();
+            initCarKeys();
 
             // 注册离线壳（https / localhost 才允许），安卓 Chrome 也靠它识别成可安装应用
             if ("serviceWorker" in navigator &&
@@ -2661,11 +2836,14 @@
                 ensureAutoAdvance: ensureAutoAdvance, loadStaticDiscover: loadStaticDiscover,
                 importLinkPlaylists: importLinkPlaylists, probeAudioOk: probeAudioOk,
                 restoreAudioUrls: restoreAudioUrls,
+                stepTrack: stepTrack, carKeyDir: carKeyDir,
+                getCarKeyMode: function () { return carKeyMode; },
+                setCarKeyMode: function (m) { saveCarKeyMode(m); if (carKeySel) carKeySel.value = carKeyMode; },
                 setCurrentAp: function (ap) { currentAp = ap; }
             };
         })();
     </script>
-    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.2.6 · 构建于 2026-12-24 19:38</span></div>
+    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.2.7 · 构建于 2026-12-25 12:32</span></div>
 </body>
 
 </html>
