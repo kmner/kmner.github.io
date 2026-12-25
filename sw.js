@@ -1,5 +1,5 @@
 /* kmner-music 离线壳：缓存优先（车机重复打开几乎零页面流量），发新版升级 CACHE 名自动刷新 */
-const CACHE = "kmner-music-v12";
+const CACHE = "kmner-music-v13";
 
 self.addEventListener("install", () => {
     self.skipWaiting();
