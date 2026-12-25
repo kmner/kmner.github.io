@@ -1,5 +1,5 @@
 /* kmner-music 离线壳：网络优先，断网时回退缓存 */
-const CACHE = "kmner-music-v9";
+const CACHE = "kmner-music-v10";
 
 self.addEventListener("install", () => {
     self.skipWaiting();
