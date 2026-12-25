@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="音乐中心">
-    <meta name="app-version" content="1.3.1">
-    <meta name="app-build-time" content="2026-12-25 16:31">
+    <meta name="app-version" content="1.3.2">
+    <meta name="app-build-time" content="2026-12-25 19:00">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" href="./icon-music.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -363,7 +363,7 @@
     <div class="App">
         <header class="hd">
             <div>
-                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.3.1 · 构建于 2026-12-25 16:31">v1.3.1</span></h1>
+                <h1>🎵 音乐中心 <span class="app-ver" id="app-ver" title="线上版 v1.3.2 · 构建于 2026-12-25 19:00">v1.3.2</span></h1>
                 <details class="tip-fold intro-fold">
                     <summary>📖 站点说明（点此展开 / 收起）</summary>
                     <p>粘贴 <b>网易云 / 酷狗 / QQ 音乐</b> 的歌单链接或 ID，即可收听。歌单存在这台设备的浏览器里；换手机或清缓存前用「导出 JSON」备份，新设备再「导入 JSON」恢复即可。</p>
@@ -434,7 +434,8 @@
                 <b>存入歌单</b>：播放任意歌单后点播放器右上角「💾 存入歌单」，把当前<b>整张歌单的全部曲目</b>保存成一张「本地快照」放进「我的歌单」，
                 以后点开就能听，原歌单下架或换解析接口也不受影响。<br>
                 <b>喜欢 / 下载</b>：点播放器右上角「♡ 喜欢」把当前这首歌收藏进「我的喜欢」；
-                「⬇ 下载」把当前歌曲存到本地（本地服务器模式由服务器中转，公网版由浏览器直接下载）。<br>
+                「我的喜欢」跨歌单空间共享，切换空间不会清空或换成另一批；各空间的收藏会自动合并进来，
+                也可随「复制我的链接 / 二维码」同步到手机和车机。「⬇ 下载」把当前歌曲存到本地（本地服务器模式由服务器中转，公网版由浏览器直接下载）。<br>
                 <b>备份</b>：点「导出 JSON」下载一份歌单备份；换电脑或清过缓存后点「导入 JSON」，
                 可覆盖恢复，也可合并补齐。<br>
                 <b>后台播放 / 息屏续播</b>：点播放键开始后，切到其他应用或息屏都会继续播放；播放时会提前把下一首缓冲到本地，
@@ -446,7 +447,7 @@
                 打开页面后静态文件由浏览器缓存复用，重复进入基本不耗页面流量，主要花费只有实际播放的音频（一首约 3–8 MB）。
                 用蜂窝网络时建议开启；连家里 Wi-Fi 或需要更稳的息屏连播时可关掉。<br>
                 <b>手机 + 车机配成一套</b>：在一台设备上选好「省流量模式」，点「复制我的链接」或「二维码」把链接发到另一台设备打开，
-                省流设置会随链接一起同步并记住（歌单空间与歌单引用也一起带过去）。以后改了设置，重新发一次链接即可；
+                省流设置会随链接一起同步并记住（歌单空间、歌单引用与「我的喜欢」也一起带过去）。以后改了设置，重新发一次链接即可；
                 车机按键映射仍按车机本机选择一次。
                 </div>
             </details>
@@ -704,6 +705,8 @@
             // 实测音频可播率：injahow 网易云/QQ 5/5；iarc 酷狗 5/5
             var DEFAULT_API_FOR = { netease: "injahow", tencent: "injahow", kugou: "iarc" };
             var STORE_KEY = "kmner-music-playlists-v1";
+            var FAV_STORE = "kmner-favorites-v1";          // 「我的喜欢」跨空间共享，不随空间切换而更换
+            var FAV_REMOVED_STORE = "kmner-favorites-removed-v1"; // 记录主动取消喜欢的歌，避免被旧空间数据复活
             var CAR_KEY_STORE = "kmner-music-car-key-mode-v1";
             // 空间码：多人各自一份歌单；本地服务器存 spaces/<CODE>.json，纯静态版按空间码存在浏览器里
             var SPACE_KEY = "kmner-music-space-v1";
@@ -836,6 +839,72 @@
             }
             function findFav(key) {
                 return state.favorites.filter(function (x) { return x.key === key; })[0] || null;
+            }
+            /* ---------- 「我的喜欢」全局收藏：跨空间共享、按 key 合并 ---------- */
+            function readFavRemoved() {
+                try {
+                    var m = JSON.parse(localStorage.getItem(FAV_REMOVED_STORE) || "{}");
+                    return (m && typeof m === "object") ? m : {};
+                } catch (e) { return {}; }
+            }
+            function markFavRemoved(key, removed) {
+                if (!key) return;
+                try {
+                    var m = readFavRemoved();
+                    if (removed) m[key] = 1;
+                    else delete m[key];
+                    localStorage.setItem(FAV_REMOVED_STORE, JSON.stringify(m));
+                } catch (e) { }
+            }
+            function mergeFavs(base, incoming) {
+                var removed = readFavRemoved();
+                var map = {}, out = [];
+                (base || []).forEach(function (x) {
+                    var f = normalizeFav(x);
+                    if (!f || removed[f.key] || map[f.key]) return;
+                    map[f.key] = f; out.push(f);
+                });
+                (incoming || []).forEach(function (x) {
+                    var f = normalizeFav(x);
+                    if (!f || removed[f.key]) return;
+                    var cur = map[f.key];
+                    if (!cur) { map[f.key] = f; out.push(f); }
+                    else if ((Number(f.addedAt) || 0) > (Number(cur.addedAt) || 0)) {
+                        var idx = out.indexOf(cur);
+                        if (idx >= 0) out[idx] = f;
+                        map[f.key] = f;
+                    }
+                });
+                out.sort(function (a, b) { return (Number(b.addedAt) || 0) - (Number(a.addedAt) || 0); });
+                return out;
+            }
+            function persistGlobalFavorites() {
+                try { localStorage.setItem(FAV_STORE, JSON.stringify(state.favorites || [])); } catch (e) { }
+            }
+            function loadGlobalFavorites() {
+                var raw = null;
+                try { raw = JSON.parse(localStorage.getItem(FAV_STORE) || "null"); } catch (e) { }
+                if (raw && Array.isArray(raw)) return mergeFavs(raw, []);
+                // 老版本把喜欢存在各空间里：首次升级时汇总所有空间的收藏，不丢历史数据
+                var migrated = [];
+                try {
+                    var keys = [];
+                    if (localStorage.length) {
+                        for (var i = 0; i < localStorage.length; i++) {
+                            var k = localStorage.key(i);
+                            if (k && (k.indexOf(STORE_KEY + ":") === 0 || k === STORE_KEY)) keys.push(k);
+                        }
+                    }
+                    keys.forEach(function (k) {
+                        try {
+                            var d = JSON.parse(localStorage.getItem(k) || "null");
+                            if (d && Array.isArray(d.favorites)) migrated = migrated.concat(d.favorites);
+                        } catch (e) { }
+                    });
+                } catch (e) { }
+                var res = mergeFavs(migrated, []);
+                try { localStorage.setItem(FAV_STORE, JSON.stringify(res)); } catch (e) { }
+                return res;
             }
             // 播放时按当前解析接口重新拼出音频地址，避免旧链接失效
             function favAudioUrl(f) {
@@ -1024,44 +1093,88 @@
                     return Array.isArray(arr) ? arr : [];
                 } catch (e) { return []; }
             }
+            // URL hash 中 #fav=<base64> 携带「我的喜欢」引用，跨空间 / 跨设备同步收藏
+            function encodeFavPayload(favs) {
+                var slim = (favs || []).map(function (f) {
+                    return {
+                        k: String(f.key || ""), n: String(f.name || ""), a: String(f.artist || ""),
+                        s: f.source || "", i: f.sid || "", t: Number(f.addedAt) || 0,
+                        u: (f.source && f.sid) ? "" : String(f.url || "")
+                    };
+                }).filter(function (x) { return x.n && (x.u || (x.s && x.i)); }).slice(0, 120);
+                if (!slim.length) return "";
+                var json = JSON.stringify(slim);
+                if (json.length > 4000) return "";
+                try { return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+                catch (e) { return ""; }
+            }
+            function decodeFavPayload(code) {
+                try {
+                    var b64 = String(code || "").replace(/-/g, "+").replace(/_/g, "/");
+                    while (b64.length % 4) b64 += "=";
+                    var arr = JSON.parse(decodeURIComponent(escape(atob(b64))));
+                    if (!Array.isArray(arr)) return [];
+                    return arr.map(function (x) {
+                        if (!x || typeof x !== "object") return null;
+                        var url = x.u || "";
+                        if (!url && x.s && x.i && PLATFORMS[x.s] && APIS[effectiveApi(x.s)]) {
+                            url = APIS[effectiveApi(x.s)].tpl
+                                .replace(":server", x.s).replace(":type", "url")
+                                .replace(":id", encodeURIComponent(x.i)).replace(":r", "0");
+                        }
+                        return {
+                            key: x.k || "", name: x.n, artist: x.a || "", url: url,
+                            pic: "", lrc: "", source: x.s || "", sid: x.i || "", addedAt: x.t || Date.now()
+                        };
+                    }).filter(Boolean);
+                } catch (e) { return []; }
+            }
             function importLinkPlaylists() {
                 var hash = String(location.hash || "");
-                var m = hash.match(/[?&#]pl=([A-Za-z0-9_\-]+)/);
-                if (!m) return 0;
-                var arr = decodePlPayload(m[1]);
-                if (!arr.length) return 0;
-                var existing = {};
-                state.items.forEach(function (x) { existing[x.key] = 1; });
+                var mp = hash.match(/[?&#]pl=([A-Za-z0-9_\-]+)/);
+                var mf = hash.match(/[?&#]fav=([A-Za-z0-9_\-]+)/);
+                if (!mp && !mf) return 0;
                 var added = 0;
-                arr.forEach(function (x) {
-                    if (!x || !PLATFORMS[x.s] || !TYPES[x.t] || !x.i) return;
-                    var id = String(x.i).replace(/[^A-Za-z0-9_-]/g, "");
-                    var key = x.s + "|" + x.t + "|" + id;
-                    if (existing[key]) return;
-                    existing[key] = 1;
-                    state.items.push({
-                        name: String(x.n || (PLATFORMS[x.s].short + " · " + TYPES[x.t] + " " + id)).slice(0, 200),
-                        server: x.s, type: x.t, id: id, key: key,
-                        count: Number(x.k) || 0, cover: String(x.c || ""), addedAt: Date.now()
+                if (mp) {
+                    var arr = decodePlPayload(mp[1]);
+                    var existing = {};
+                    state.items.forEach(function (x) { existing[x.key] = 1; });
+                    arr.forEach(function (x) {
+                        if (!x || !PLATFORMS[x.s] || !TYPES[x.t] || !x.i) return;
+                        var id = String(x.i).replace(/[^A-Za-z0-9_-]/g, "");
+                        var key = x.s + "|" + x.t + "|" + id;
+                        if (existing[key]) return;
+                        existing[key] = 1;
+                        state.items.push({
+                            name: String(x.n || (PLATFORMS[x.s].short + " · " + TYPES[x.t] + " " + id)).slice(0, 200),
+                            server: x.s, type: x.t, id: id, key: key,
+                            count: Number(x.k) || 0, cover: String(x.c || ""), addedAt: Date.now()
+                        });
+                        added++;
                     });
-                    added++;
-                });
-                if (added) { persistLocal(); pushServer(); if (renderList) renderList(); }
+                }
+                if (mf) {
+                    var favs = decodeFavPayload(mf[1]);
+                    if (favs.length) {
+                        var before = state.favorites.length;
+                        state.favorites = mergeFavs(state.favorites, favs);
+                        if (state.favorites.length > before) added += state.favorites.length - before;
+                        persistGlobalFavorites();
+                    }
+                }
+                persistLocal(); pushServer(); if (renderList) renderList();
                 // 清掉 hash，避免刷新时重复导入
                 try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { }
                 return added;
             }
 
             function load() {
-                state.favorites = [];
+                state.favorites = loadGlobalFavorites();   // 喜欢跨空间共享，切换空间不清空
                 state.items = [];
                 state.api = "auto";
                 state.active = null;
                 try {
                     var d = JSON.parse(localStorage.getItem(spaceStoreKey(currentSpace)) || "null");
-                    if (d && Array.isArray(d.favorites)) {
-                        state.favorites = d.favorites.map(normalizeFav).filter(Boolean);
-                    }
                     if (d && Array.isArray(d.items)) {
                         state.items = d.items.filter(function (x) { return x && PLATFORMS[x.server] && x.id; });
                         state.api = (d.api === "auto" || APIS[d.api]) ? d.api : "auto";
@@ -1081,6 +1194,7 @@
                         items: state.items, api: state.api, active: persistentActive(), favorites: state.favorites
                     }));
                 } catch (e) { /* 忽略 */ }
+                persistGlobalFavorites();
             }
             function fmtTime(iso) {
                 var d = iso ? new Date(iso) : new Date();
@@ -1797,17 +1911,20 @@
                 var exist = findFav(f.key);
                 if (exist) {
                     state.favorites = state.favorites.filter(function (x) { return x.key !== f.key; });
+                    markFavRemoved(f.key, true);
                     setStatus("ok", "已取消喜欢：「" + f.name + "」");
                 } else {
                     state.favorites.unshift(f);
+                    markFavRemoved(f.key, false);
                     setStatus("ok", "♥ 已加入「我的喜欢」：" + f.name + (f.artist ? " - " + f.artist : "") +
-                        "（共 " + state.favorites.length + " 首）");
+                        "（共 " + state.favorites.length + " 首，所有歌单空间通用）");
                 }
                 save(); renderList(); syncNowPlaying(); refreshListHearts();
             }
             function toggleFav() { toggleFavAt(currentAudio()); }
             function removeFav(key) {
                 state.favorites = state.favorites.filter(function (x) { return x.key !== key; });
+                markFavRemoved(key, true);
                 save(); renderList();
                 if (state.active === FAV_KEY) selectFavorites(true);
             }
@@ -2582,6 +2699,8 @@
                         state.favorites.forEach(function (x) { seenFav[x.key] = 1; });
                         res.favorites.forEach(function (x) { if (!seenFav[x.key]) { state.favorites.push(x); seenFav[x.key] = 1; } });
                     }
+                    res.favorites.forEach(function (x) { markFavRemoved(x.key, false); });
+                    persistGlobalFavorites();
                 }
                 save();
                 apiSel.value = state.api;
@@ -2812,7 +2931,11 @@
                 base = kmSetQuery(base, "space", code || currentSpace);
                 base = kmSetQuery(base, "saver", dataSaver ? "1" : "0");
                 var pl = withPlaylists === false ? "" : encodePlPayload(state.items);
-                return pl ? base + "#pl=" + pl : base;
+                var fav = withPlaylists === false ? "" : encodeFavPayload(state.favorites);
+                var parts = [];
+                if (pl) parts.push("pl=" + pl);
+                if (fav) parts.push("fav=" + fav);
+                return parts.length ? base + "#" + parts.join("&") : base;
             }
             function ensureLanBase() {
                 if (lanBase) return Promise.resolve(lanBase);
@@ -2844,7 +2967,9 @@
                 state.api = (d.api === "auto" || APIS[d.api]) ? d.api : "auto";
                 state.active = d.active || null;
                 if (Array.isArray(d.favorites)) {
-                    state.favorites = d.favorites.map(normalizeFav).filter(Boolean);
+                    // 空间里的喜欢只做合并，绝不覆盖全局收藏；切到新空间时自动把该空间的收藏并入
+                    state.favorites = mergeFavs(state.favorites, d.favorites);
+                    persistGlobalFavorites();
                 }
             }
             function resetPlayerArea() {
@@ -2882,7 +3007,8 @@
                 var code = normalizeSpaceCode(raw);
                 if (!code) { alert("空间码需为 4-12 位字母或数字。"); return false; }
                 if (code === currentSpace) return true;
-                // 切走前先把当前空间保存到服务器
+                // 切走前立即落盘当前空间（含刚点的喜欢），再推送服务器，避免防抖计时被取消导致丢失
+                persistLocal();
                 if (serverMode) { clearTimeout(pushTimer); pushServer(); }
                 currentSpace = code;
                 try { localStorage.setItem(SPACE_KEY, currentSpace); } catch (e) { }
@@ -3013,6 +3139,10 @@
                 toggleFav: toggleFav, downloadCurrent: downloadCurrent, selectFavorites: selectFavorites,
                 favFromAudio: favFromAudio, favAudioUrl: favAudioUrl, parseAudioSource: parseAudioSource,
                 normalizeFav: normalizeFav, safeFileName: safeFileName, FAV_KEY: FAV_KEY,
+                FAV_STORE: FAV_STORE, FAV_REMOVED_STORE: FAV_REMOVED_STORE,
+                loadGlobalFavorites: loadGlobalFavorites, persistGlobalFavorites: persistGlobalFavorites,
+                mergeFavs: mergeFavs, markFavRemoved: markFavRemoved,
+                encodeFavPayload: encodeFavPayload, decodeFavPayload: decodeFavPayload,
                 DEFAULTS: DEFAULTS, EXAMPLES: EXAMPLES,
                 getPlayer: function () { return currentAp; },
                 getSpace: function () { return currentSpace; },
@@ -3038,7 +3168,7 @@
             };
         })();
     </script>
-    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.3.1 · 构建于 2026-12-25 16:31</span></div>
+    <div style="text-align:center;font-size:11px;color:#aaa;padding:6px 12px 26px;line-height:1.7">本页仅调用第三方公开解析接口，音乐版权归网易云 / 酷狗 / QQ 音乐所有，仅供个人收听。<br><span id="foot-ver">v1.3.2 · 构建于 2026-12-25 19:00</span></div>
 </body>
 
 </html>
